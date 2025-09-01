@@ -17,22 +17,29 @@ using namespace std;
 
 int main()
 {
-	int answer = 26;
+	int answer = 30;
 	bool finde = false;
 	int ar[] = { 2, 7, 11, 15 };
 
-	for (size_t i = 0; i < sizeof(ar)/ sizeof(ar[0]); i++)
+	for (size_t i = 0; i < sizeof(ar)/ sizeof(ar[0]) ; i++)
 	{
 		for (size_t j = 1; j < sizeof(ar) / sizeof(ar[0]); j++)
 		{
-			if (ar[i] + ar[j] == answer)
+			if (i != j)
 			{
-				cout << ar[i] << " + " << ar[j] << " = " << answer;
-				return 1;
+				if (ar[i] + ar[j] == answer)
+				{
+					cout << ar[i] << " + " << ar[j] << " = " << answer;
+					return 1;
+				}
 			}
+
 		}
 	}
-
+	if (!finde)
+	{
+		cout << "sum unfinde";
+	}
 }
 
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
